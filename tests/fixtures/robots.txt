@@ -1,0 +1,8 @@
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Disallow: /search
+Disallow: /preview/
+
+Sitemap: https://www.cnbc.com/sitemapAll.xml

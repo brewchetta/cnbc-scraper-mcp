@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cnbc-news-mcp"
+version = "0.1.0"
+description = "MCP server that finds CNBC news about a company from the past few months"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0,<3",
+    "httpx>=0.27",
+    "lxml>=5.0",
+    "pydantic>=2.0",
+    "python-dateutil>=2.9",
+    "tenacity>=8.2",
+    "diskcache>=5.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21"]
+
+[project.scripts]
+cnbc-news-mcp = "cnbc_news_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cnbc_news_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
